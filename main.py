@@ -26,10 +26,12 @@ def write_entry(text: str, out_dir: str) -> str:
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY_TEXT) <= ENTRY_LIMIT, "entry fails the gate"
+    text = ENTRY_TEXT.strip()
+    assert 1 <= len(text) <= ENTRY_LIMIT, "entry fails the gate"
+    assert "\n" not in text, "entry must be a single line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    write_entry(ENTRY_TEXT, out_dir)
-    print(ENTRY_TEXT)
+    write_entry(text, out_dir)
+    print(text)
 
 
 if __name__ == "__main__":
